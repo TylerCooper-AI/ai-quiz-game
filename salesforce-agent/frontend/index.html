@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Salesforce Agent - AI-Powered Development</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div id="app">
+        <!-- Navigation -->
+        <nav class="navbar">
+            <div class="nav-container">
+                <div class="nav-brand">
+                    <i class="fas fa-robot"></i>
+                    <span>Salesforce Agent</span>
+                </div>
+                <div class="nav-menu">
+                    <a href="#dashboard" class="nav-link active" data-section="dashboard">
+                        <i class="fas fa-tachometer-alt"></i>
+                        Dashboard
+                    </a>
+                    <a href="#projects" class="nav-link" data-section="projects">
+                        <i class="fas fa-folder"></i>
+                        Projects
+                    </a>
+                    <a href="#deployments" class="nav-link" data-section="deployments">
+                        <i class="fas fa-rocket"></i>
+                        Deployments
+                    </a>
+                    <a href="#settings" class="nav-link" data-section="settings">
+                        <i class="fas fa-cog"></i>
+                        Settings
+                    </a>
+                </div>
+                <div class="nav-actions">
+                    <div class="connection-status">
+                        <span class="status-indicator" id="sf-status"></span>
+                        <span class="status-text">Salesforce</span>
+                    </div>
+                    <div class="connection-status">
+                        <span class="status-indicator" id="github-status"></span>
+                        <span class="status-text">GitHub</span>
+                    </div>
+                </div>
+            </div>
+        </nav>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Dashboard Section -->
+            <section id="dashboard" class="section active">
+                <div class="section-header">
+                    <h1>Dashboard</h1>
+                    <p>Welcome to your Salesforce development agent</p>
+                </div>
+                
+                <div class="dashboard-grid">
+                    <div class="card">
+                        <div class="card-header">
+                            <h3>Quick Actions</h3>
+                        </div>
+                        <div class="card-content">
+                            <button class="btn btn-primary" onclick="showCreateProject()">
+                                <i class="fas fa-plus"></i>
+                                New Project
+                            </button>
+                            <button class="btn btn-secondary" onclick="showDeployDialog()">
+                                <i class="fas fa-rocket"></i>
+                                Deploy
+                            </button>
+                            <button class="btn btn-outline" onclick="syncWithGitHub()">
+                                <i class="fab fa-github"></i>
+                                Sync GitHub
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="card">
+                        <div class="card-header">
+                            <h3>Recent Projects</h3>
+                        </div>
+                        <div class="card-content">
+                            <div id="recent-projects" class="project-list">
+                                <div class="loading">Loading projects...</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="card">
+                        <div class="card-header">
+                            <h3>Deployment Status</h3>
+                        </div>
+                        <div class="card-content">
+                            <div id="deployment-stats" class="stats-grid">
+                                <div class="stat">
+                                    <div class="stat-value" id="total-deployments">0</div>
+                                    <div class="stat-label">Total</div>
+                                </div>
+                                <div class="stat">
+                                    <div class="stat-value success" id="successful-deployments">0</div>
+                                    <div class="stat-label">Successful</div>
+                                </div>
+                                <div class="stat">
+                                    <div class="stat-value warning" id="in-progress-deployments">0</div>
+                                    <div class="stat-label">In Progress</div>
+                                </div>
+                                <div class="stat">
+                                    <div class="stat-value error" id="failed-deployments">0</div>
+                                    <div class="stat-label">Failed</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="card">
+                        <div class="card-header">
+                            <h3>System Status</h3>
+                        </div>
+                        <div class="card-content">
+                            <div class="status-list">
+                                <div class="status-item">
+                                    <span class="status-label">Salesforce CLI</span>
+                                    <span class="status-value" id="sf-cli-status">Checking...</span>
+                                </div>
+                                <div class="status-item">
+                                    <span class="status-label">Git</span>
+                                    <span class="status-value" id="git-status">Checking...</span>
+                                </div>
+                                <div class="status-item">
+                                    <span class="status-label">Agent Version</span>
+                                    <span class="status-value">1.0.0</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Projects Section -->
+            <section id="projects" class="section">
+                <div class="section-header">
+                    <h1>Projects</h1>
+                    <button class="btn btn-primary" onclick="showCreateProject()">
+                        <i class="fas fa-plus"></i>
+                        New Project
+                    </button>
+                </div>
+                
+                <div class="projects-grid" id="projects-grid">
+                    <div class="loading">Loading projects...</div>
+                </div>
+            </section>
+
+            <!-- Deployments Section -->
+            <section id="deployments" class="section">
+                <div class="section-header">
+                    <h1>Deployments</h1>
+                    <button class="btn btn-primary" onclick="showDeployDialog()">
+                        <i class="fas fa-rocket"></i>
+                        New Deployment
+                    </button>
+                </div>
+                
+                <div class="deployments-list" id="deployments-list">
+                    <div class="loading">Loading deployments...</div>
+                </div>
+            </section>
+
+            <!-- Settings Section -->
+            <section id="settings" class="section">
+                <div class="section-header">
+                    <h1>Settings</h1>
+                    <p>Configure your Salesforce Agent</p>
+                </div>
+                
+                <div class="settings-grid">
+                    <div class="card">
+                        <div class="card-header">
+                            <h3>Authentication</h3>
+                        </div>
+                        <div class="card-content">
+                            <div class="auth-section">
+                                <h4>Salesforce</h4>
+                                <div class="auth-status" id="sf-auth-status">
+                                    <span class="status-indicator"></span>
+                                    <span class="status-text">Not Connected</span>
+                                </div>
+                                <button class="btn btn-primary" onclick="showSfAuth()">
+                                    <i class="fas fa-sign-in-alt"></i>
+                                    Connect Salesforce
+                                </button>
+                            </div>
+                            
+                            <div class="auth-section">
+                                <h4>GitHub</h4>
+                                <div class="auth-status" id="github-auth-status">
+                                    <span class="status-indicator"></span>
+                                    <span class="status-text">Not Connected</span>
+                                </div>
+                                <button class="btn btn-primary" onclick="showGitHubAuth()">
+                                    <i class="fab fa-github"></i>
+                                    Connect GitHub
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="card">
+                        <div class="card-header">
+                            <h3>Preferences</h3>
+                        </div>
+                        <div class="card-content">
+                            <div class="form-group">
+                                <label for="default-sandbox">Default Sandbox</label>
+                                <input type="text" id="default-sandbox" placeholder="dev-sandbox">
+                            </div>
+                            <div class="form-group">
+                                <label class="checkbox-label">
+                                    <input type="checkbox" id="auto-login">
+                                    <span class="checkmark"></span>
+                                    Auto-login on startup
+                                </label>
+                            </div>
+                            <div class="form-group">
+                                <label class="checkbox-label">
+                                    <input type="checkbox" id="remember-creds">
+                                    <span class="checkmark"></span>
+                                    Remember credentials
+                                </label>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <!-- Modals -->
+        <div id="modal-overlay" class="modal-overlay">
+            <div class="modal" id="create-project-modal">
+                <div class="modal-header">
+                    <h3>Create New Project</h3>
+                    <button class="modal-close" onclick="closeModal()">&times;</button>
+                </div>
+                <div class="modal-content">
+                    <form id="create-project-form">
+                        <div class="form-group">
+                            <label for="project-name">Project Name</label>
+                            <input type="text" id="project-name" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="project-type">Project Type</label>
+                            <select id="project-type" required>
+                                <option value="standard">Standard</option>
+                                <option value="lwc">Lightning Web Component</option>
+                                <option value="aura">Aura Component</option>
+                                <option value="flow">Flow</option>
+                                <option value="custom-object">Custom Object</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="project-description">Description</label>
+                            <textarea id="project-description" rows="3"></textarea>
+                        </div>
+                        <div class="form-actions">
+                            <button type="button" class="btn btn-secondary" onclick="closeModal()">Cancel</button>
+                            <button type="submit" class="btn btn-primary">Create Project</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+
+            <div class="modal" id="deploy-modal">
+                <div class="modal-header">
+                    <h3>Deploy Project</h3>
+                    <button class="modal-close" onclick="closeModal()">&times;</button>
+                </div>
+                <div class="modal-content">
+                    <form id="deploy-form">
+                        <div class="form-group">
+                            <label for="deploy-project">Project</label>
+                            <select id="deploy-project" required>
+                                <option value="">Select a project...</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="deploy-org">Target Org</label>
+                            <input type="text" id="deploy-org" placeholder="dev-sandbox" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="test-level">Test Level</label>
+                            <select id="test-level">
+                                <option value="NoTestRun">No Test Run</option>
+                                <option value="RunSpecifiedTests">Run Specified Tests</option>
+                                <option value="RunLocalTests">Run Local Tests</option>
+                                <option value="RunAllTestsInOrg">Run All Tests</option>
+                            </select>
+                        </div>
+                        <div class="form-actions">
+                            <button type="button" class="btn btn-secondary" onclick="closeModal()">Cancel</button>
+                            <button type="submit" class="btn btn-primary">Deploy</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+
+            <div class="modal" id="auth-modal">
+                <div class="modal-header">
+                    <h3 id="auth-modal-title">Authenticate</h3>
+                    <button class="modal-close" onclick="closeModal()">&times;</button>
+                </div>
+                <div class="modal-content">
+                    <form id="auth-form">
+                        <div id="sf-auth-fields" class="auth-fields" style="display: none;">
+                            <div class="form-group">
+                                <label for="sf-username">Username</label>
+                                <input type="text" id="sf-username" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="sf-password">Password</label>
+                                <input type="password" id="sf-password" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="sf-token">Security Token</label>
+                                <input type="text" id="sf-token" required>
+                            </div>
+                            <div class="form-group">
+                                <label class="checkbox-label">
+                                    <input type="checkbox" id="sf-sandbox">
+                                    <span class="checkmark"></span>
+                                    Sandbox Environment
+                                </label>
+                            </div>
+                        </div>
+                        
+                        <div id="github-auth-fields" class="auth-fields" style="display: none;">
+                            <div class="form-group">
+                                <label for="github-token">Personal Access Token</label>
+                                <input type="password" id="github-token" required>
+                                <small>Generate a token at <a href="https://github.com/settings/tokens" target="_blank">github.com/settings/tokens</a></small>
+                            </div>
+                        </div>
+                        
+                        <div class="form-actions">
+                            <button type="button" class="btn btn-secondary" onclick="closeModal()">Cancel</button>
+                            <button type="submit" class="btn btn-primary">Authenticate</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+
+        <!-- Toast Notifications -->
+        <div id="toast-container" class="toast-container"></div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
+
+
+
+

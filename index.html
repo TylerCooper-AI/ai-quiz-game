@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Who Wants To Be A MillionAIre</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="game-container">
+        <!-- Header -->
+        <header class="game-header">
+            <h1>🎯 Who Wants To Be A MillionAIre 🎯</h1>
+            <p>Test your AI knowledge and win virtual millions!</p>
+        </header>
+
+        <!-- Main Game Area -->
+        <div class="game-area">
+            <!-- Money Ladder -->
+            <div class="money-ladder">
+                <div class="ladder-item current" data-level="15">$1,000,000</div>
+                <div class="ladder-item" data-level="14">$500,000</div>
+                <div class="ladder-item" data-level="13">$250,000</div>
+                <div class="ladder-item" data-level="12">$125,000</div>
+                <div class="ladder-item" data-level="11">$64,000</div>
+                <div class="ladder-item" data-level="10">$32,000</div>
+                <div class="ladder-item" data-level="9">$16,000</div>
+                <div class="ladder-item" data-level="8">$8,000</div>
+                <div class="ladder-item" data-level="7">$4,000</div>
+                <div class="ladder-item" data-level="6">$2,000</div>
+                <div class="ladder-item" data-level="5">$1,000</div>
+                <div class="ladder-item" data-level="4">$500</div>
+                <div class="ladder-item" data-level="3">$300</div>
+                <div class="ladder-item" data-level="2">$200</div>
+                <div class="ladder-item" data-level="1">$100</div>
+            </div>
+
+            <!-- Question Area -->
+            <div class="question-area">
+                <div class="question-number">
+                    Question <span id="question-num">1</span> of 15
+                </div>
+                
+                <div class="question-text" id="question-text">
+                    What does AI stand for?
+                </div>
+
+                <!-- Answer Options -->
+                <div class="answers-container">
+                    <button class="answer-btn" data-answer="A" id="answer-a">
+                        <span class="answer-letter">A</span>
+                        <span class="answer-text" id="answer-text-a">Artificial Intelligence</span>
+                    </button>
+                    <button class="answer-btn" data-answer="B" id="answer-b">
+                        <span class="answer-letter">B</span>
+                        <span class="answer-text" id="answer-text-b">Automated Information</span>
+                    </button>
+                    <button class="answer-btn" data-answer="C" id="answer-c">
+                        <span class="answer-letter">C</span>
+                        <span class="answer-text" id="answer-text-c">Advanced Integration</span>
+                    </button>
+                    <button class="answer-btn" data-answer="D" id="answer-d">
+                        <span class="answer-letter">D</span>
+                        <span class="answer-text" id="answer-text-d">Algorithmic Intelligence</span>
+                    </button>
+                </div>
+
+                <!-- Lifelines -->
+                <div class="lifelines">
+                    <button class="lifeline-btn" id="fifty-fifty" data-used="false">
+                        <span class="lifeline-icon">50:50</span>
+                        <span class="lifeline-text">50:50</span>
+                    </button>
+                    <button class="lifeline-btn" id="phone-friend" data-used="false">
+                        <span class="lifeline-icon">📞</span>
+                        <span class="lifeline-text">Phone a Friend</span>
+                    </button>
+                    <button class="lifeline-btn" id="ask-audience" data-used="false">
+                        <span class="lifeline-icon">👥</span>
+                        <span class="lifeline-text">Ask the Audience</span>
+                    </button>
+                </div>
+
+                <!-- Action Buttons -->
+                <div class="action-buttons">
+                    <button class="action-btn" id="final-answer" disabled>Final Answer</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Lifeline Modal -->
+        <div class="modal" id="lifeline-modal">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h3 id="modal-title">Lifeline</h3>
+                    <button class="close-modal" id="close-modal">&times;</button>
+                </div>
+                <div class="modal-body" id="modal-body">
+                    <p id="modal-text">Lifeline content will appear here</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Name Input Modal -->
+        <div class="modal" id="name-input-modal">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h3>Welcome to MillionAIre!</h3>
+                </div>
+                <div class="modal-body">
+                    <p>Enter your name to start playing:</p>
+                    <input type="text" id="player-name" placeholder="Your name" maxlength="20" class="name-input">
+                    <div class="modal-actions">
+                        <button class="action-btn" id="start-game">Start Game</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Game Over Modal -->
+        <div class="modal" id="game-over-modal">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h3>Game Over!</h3>
+                </div>
+                <div class="modal-body">
+                    <p id="game-over-text">You've won $0!</p>
+                    <p id="final-score">Final Score: 0 points</p>
+                    <div class="leaderboard-section">
+                        <h4>🏆 Leaderboard</h4>
+                        <div id="leaderboard-list"></div>
+                    </div>
+                    <button class="action-btn" id="play-again">Play Again</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Instructions -->
+        <div class="instructions">
+            <h3>How to Play:</h3>
+            <ul>
+                <li>Answer 15 AI-related questions to win up to $1,000,000</li>
+                <li>Questions get progressively harder</li>
+                <li>Use lifelines when you're stuck</li>
+                <li>You can walk away with your current winnings at any time</li>
+                <li>Get a question wrong and you could lose everything!</li>
+            </ul>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
